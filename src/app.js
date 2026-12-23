@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const authRoutes = require('./routes/authRoutes');
@@ -11,10 +12,17 @@ app.use(cors());
 app.use(express.json()); // parse JSON request bodies
 app.use(express.urlencoded({ extended: true }));
 
-// Health check
-app.get('/', (req, res) => {
+// JSON status endpoints (used by uptime checks and quick API checks)
+app.get('/api/status', (req, res) => {
   res.json({ success: true, message: 'Student Management System API is running' });
 });
+
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', uptime: process.uptime() });
+});
+
+// Web UI: plain HTML, CSS and JavaScript served from /public (no build step)
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 // Routes
 app.use('/api/auth', authRoutes);

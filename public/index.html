@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Management System</title>
+<meta name="description" content="Student Management System - manage student records with role based access.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Ctext x='50' y='68' font-size='52' font-family='system-ui' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<main id="login-view" class="login-wrap">
+  <section class="card login-card">
+    <div class="logo">SMS</div>
+    <h1>Student Management System</h1>
+    <p class="muted">Sign in to manage student records.</p>
+
+    <form id="login-form" novalidate>
+      <label for="login-email">Email</label>
+      <input id="login-email" type="email" autocomplete="username" placeholder="admin@test.com" required>
+
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" autocomplete="current-password" placeholder="Your password" required>
+
+      <button class="btn primary block" type="submit" id="login-btn">Sign in</button>
+      <p class="form-error" id="login-error" role="alert" hidden></p>
+    </form>
+
+    <div class="hint">
+      <p><strong>Demo admin</strong> admin@test.com / admin123</p>
+      <p><strong>Demo student</strong> student@test.com / student123</p>
+    </div>
+  </section>
+</main>
+
+<div id="app-view" hidden>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="logo small">SMS</span>
+        <span class="brand-text">Student Management</span>
+      </div>
+      <div class="userbox">
+        <span id="user-chip" class="chip"></span>
+        <button class="btn ghost small" id="logout-btn" type="button">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-value" id="stat-total">0</span>
+        <span class="stat-label">Students</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-avg">0</span>
+        <span class="stat-label">Average marks</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-depts">0</span>
+        <span class="stat-label">Departments</span>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="toolbar">
+        <input id="search" class="search" type="search" placeholder="Search name, email, city or department" aria-label="Search students">
+        <select id="sort" aria-label="Sort students">
+          <option value="newest">Newest first</option>
+          <option value="marks-desc">Marks: high to low</option>
+          <option value="marks-asc">Marks: low to high</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+        <button class="btn primary" id="add-btn" type="button" hidden>Add student</button>
+      </div>
+
+      <p class="note" id="readonly-note" hidden>Signed in as a student, so records are read-only.</p>
+
+      <div class="table-wrap">
+        <table id="students-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th class="num">Age</th>
+              <th class="num">Marks</th>
+              <th>City</th>
+              <th>Department</th>
+              <th class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="students-body"></tbody>
+        </table>
+        <p class="empty" id="empty-state" hidden>No students match your search.</p>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      JSON API: <a href="/api/status" target="_blank" rel="noreferrer">/api/status</a>
+      &middot; <a href="/api/students" target="_blank" rel="noreferrer">/api/students</a>
+    </p>
+  </main>
+</div>
+
+<dialog id="student-dialog">
+  <form id="student-form">
+    <h2 id="dialog-title">Add student</h2>
+
+    <div class="grid">
+      <div>
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" required>
+      </div>
+      <div>
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" required>
+      </div>
+      <div>
+        <label for="f-age">Age</label>
+        <input id="f-age" name="age" type="number" min="1" max="120" required>
+      </div>
+      <div>
+        <label for="f-marks">Marks</label>
+        <input id="f-marks" name="marks" type="number" min="0" max="100" step="0.01" required>
+      </div>
+      <div>
+        <label for="f-city">City</label>
+        <input id="f-city" name="city" required>
+      </div>
+      <div>
+        <label for="f-department">Department</label>
+        <input id="f-department" name="department" required>
+      </div>
+    </div>
+
+    <p class="form-error" id="dialog-error" role="alert" hidden></p>
+
+    <div class="dialog-actions">
+      <button class="btn ghost" type="button" id="cancel-btn">Cancel</button>
+      <button class="btn primary" type="submit" id="save-btn">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

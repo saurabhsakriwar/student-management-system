@@ -28,6 +28,10 @@ and role-based access control (admin / student).
 student-management-system/
 ├── server.js                  # entry point: connects DB, starts server
 ├── .env.example               # copy to .env and fill in values
+├── public/                    # web interface (plain HTML/CSS/JS, no build step)
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
 ├── src/
 │   ├── app.js                 # Express app: middleware + routes
 │   ├── config/db.js           # MongoDB connection
@@ -86,6 +90,20 @@ Environment variables set on Render:
 string. On Render the build command is `npm install` and the start command is
 `npm start`. The free instance sleeps after 15 minutes idle, so the first
 request after a quiet spell can take up to a minute.
+
+## Web interface
+
+Open the root URL in a browser and you get a small page served by Express
+(plain HTML, CSS and vanilla JavaScript, no framework and no build step):
+
+- sign in with any account from the API (JWT is kept in the browser session)
+- a searchable, sortable table of students with total, average marks and
+  department count
+- add, edit and delete for **admin** accounts; **student** accounts see the
+  same table as read-only
+
+The JSON API is unchanged under `/api`. `GET /api/status` returns the service
+status and `GET /health` returns an uptime check.
 
 ## API endpoints
 
