@@ -49,8 +49,10 @@
 
   /* ---------------- helpers ---------------- */
 
-  function request(path, options) {
+  function request(path, options, attempt) {
     options = options || {};
+    attempt = attempt || 1;
+
     var headers = { 'Content-Type': 'application/json' };
     if (state.token) headers.Authorization = 'Bearer ' + state.token;
 
@@ -69,6 +71,15 @@
         }
         return data;
       });
+    }).catch(function (error) {
+      // A cold free-tier server can drop the first request; retry network
+      // failures twice before giving up.
+      var networkError = error && error.name === 'TypeError';
+      if (networkError && attempt < 3) {
+        return new Promise(function (resolve) { setTimeout(resolve, 1200 * attempt); })
+          .then(function () { return request(path, options, attempt + 1); });
+      }
+      throw error;
     });
   }
 
@@ -134,6 +145,9 @@
     return request('/api/students').then(function (res) {
       state.students = res.data || [];
       render();
+    }).catch(function (error) {
+      toast(error.message || 'Could not load students.', true);
+      throw error;
     });
   }
 
@@ -359,7 +373,12 @@
     showApp();
     request('/api/auth/me')
       .then(function () { return loadStudents(); })
-      .catch(function () { /* 401 already signed out */ });
+      .catch(function (error) {
+        // 401 already signed out; anything else is reported by loadStudents
+        if (error && error.message && error.message.indexOf('session expired') === -1) {
+          toast('Could not reach the server. Please refresh.', true);
+        }
+      });
   } else {
     showLogin();
   }
