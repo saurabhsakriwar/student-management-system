@@ -68,6 +68,25 @@ student-management-system/
 > No MongoDB handy? Run `npm test` — it spins up an in-memory MongoDB and
 > exercises every endpoint (24 checks: auth, CRUD, roles, filters, sorting).
 
+## Deployment (Render + MongoDB Atlas)
+
+The API is deployed on Render's free tier with a free MongoDB Atlas (M0) cluster.
+
+Environment variables set on Render:
+
+| Variable        | Value                                              |
+|-----------------|----------------------------------------------------|
+| `MONGO_USERNAME`| database user name                                 |
+| `MONGO_PASSWORD`| that user's password                               |
+| `MONGO_HOST`    | Atlas cluster host, e.g. `cluster0.xxxxx.mongodb.net` |
+| `MONGO_DB`      | `student_management`                               |
+| `JWT_SECRET`    | a long random string                               |
+
+`MONGO_URI` still works and takes priority if you prefer a single connection
+string. On Render the build command is `npm install` and the start command is
+`npm start`. The free instance sleeps after 15 minutes idle, so the first
+request after a quiet spell can take up to a minute.
+
 ## API endpoints
 
 | Method | Endpoint           | Access        | Purpose                          |
